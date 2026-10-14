@@ -89,8 +89,8 @@
     "protected": true,
     "meta": [
       { "label": "Company", "value": "Palantir" },
-      { "label": "Role", "value": "Design Engineer · product design and front-end" },
-      { "label": "Stack", "value": "React, OSDK, internal agent runtime" },
+      { "label": "Role", "value": "Design Engineer · Product Designer · Front-end Developer" },
+      { "label": "Stack", "value": "React, Blueprint, telemetry services" },
       { "label": "Duration", "value": "Multi-quarter, ongoing" }
     ]
   },
