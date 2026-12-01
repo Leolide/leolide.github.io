@@ -42,7 +42,7 @@
   --color-ink:         #f7f8f8;
   --color-ink-muted:   #d0d6e0;
   --color-ink-subtle:  #8a8f98;
-  --color-ink-tertiary:#62666d;
+  --color-ink-tertiary:#808690;
 
   /* Brand gradient */
   --gradient-brand: linear-gradient(112deg, #d40606, #e04a14 12%, #fcf236);
@@ -89,16 +89,12 @@
   --radius-pill: 9999px;
   --radius:      var(--radius-lg);
 
-  /* Typography scale */
-  --text-display-xl: 68px;
-  --text-display-lg: 48px;
-  --text-display-md: 32px;
-  --text-headline:   22px;
-  --text-body-lg:    18px;
-  --text-body:       16px;
-  --text-body-sm:    14px;
-  --text-caption:    12px;
-  --text-eyebrow:    13px;
+  /* Portfolio type scale: one size for each reading role. */
+  --text-page: clamp(24px, 2.6vw, 28px);
+  --text-section: clamp(20px, 2.2vw, 22px);
+  --text-body: 16px;
+  --text-support: 14px;
+  --text-caption: 12px;
 }
 
 /* ── Base layer ───────────────────────────────────────── */
@@ -110,10 +106,33 @@
     @apply font-sans antialiased;
     background-color: #010102;
     color: #f7f8f8;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply min-h-screen bg-canvas text-ink;
   }
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+  button, [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+@media (pointer: coarse) {
+  input, textarea, select,
+  input[class], textarea[class], select[class] { font-size: max(16px, 1em); }
+}
+
+:root { --safe-area-top: env(safe-area-inset-top, 0px); }
+.site-header {
+  height: calc(56px + var(--safe-area-top));
+  padding-top: var(--safe-area-top);
+}
+.case-study-main {
+  padding-top: calc(112px + var(--safe-area-top));
 }
 
 /* ── Spline badge kill — light DOM + any leaking children ── */

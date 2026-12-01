@@ -25,6 +25,12 @@ export default function SplineViewer() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
+    let observer: MutationObserver | undefined;
+    let viewer: HTMLElement | undefined;
+    let tryKill: ReturnType<typeof setInterval> | undefined;
+    let fallback: ReturnType<typeof setTimeout> | undefined;
+    let reveal: ReturnType<typeof setTimeout> | undefined;
     const script = document.createElement("script");
     script.type = "module";
     script.src =
@@ -32,8 +38,8 @@ export default function SplineViewer() {
     document.head.appendChild(script);
 
     script.onload = () => {
-      if (!ref.current) return;
-      const viewer = document.createElement("spline-viewer") as HTMLElement;
+      if (cancelled || !ref.current) return;
+      viewer = document.createElement("spline-viewer") as HTMLElement;
       viewer.setAttribute(
         "url",
         "https://prod.spline.design/7CNqumqyYForOYJY/scene.splinecode"
@@ -43,37 +49,39 @@ export default function SplineViewer() {
       ref.current.appendChild(viewer);
 
       /* Watch shadow root and kill badge on every mutation */
-      const observer = new MutationObserver(() => {
-        const shadow = (viewer as Element).shadowRoot;
+      observer = new MutationObserver(() => {
+        const shadow = viewer?.shadowRoot;
         if (shadow) injectBadgeKiller(shadow);
       });
       observer.observe(viewer, { childList: true, subtree: true });
 
       /* Poll until shadow root exists, kill badge, then reveal */
-      const tryKill = setInterval(() => {
-        const shadow = (viewer as Element).shadowRoot;
+      tryKill = setInterval(() => {
+        const shadow = viewer?.shadowRoot;
         if (shadow) {
           injectBadgeKiller(shadow);
           /* Wait one more tick so the badge style takes effect before we show */
-          setTimeout(() => setVisible(true), 120);
+          reveal = setTimeout(() => { if (!cancelled) setVisible(true); }, 120);
           clearInterval(tryKill);
         }
       }, 80);
 
       /* Hard fallback — reveal after 4 s even if shadow root never appeared */
-      const fallback = setTimeout(() => {
-        setVisible(true);
+      fallback = setTimeout(() => {
+        if (!cancelled) setVisible(true);
         clearInterval(tryKill);
       }, 4000);
-
-      return () => {
-        clearInterval(tryKill);
-        clearTimeout(fallback);
-        observer.disconnect();
-      };
     };
 
-    return () => script.remove();
+    return () => {
+      cancelled = true;
+      if (tryKill) clearInterval(tryKill);
+      if (fallback) clearTimeout(fallback);
+      if (reveal) clearTimeout(reveal);
+      observer?.disconnect();
+      viewer?.remove();
+      script.remove();
+    };
   }, []);
 
   return (

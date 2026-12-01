@@ -12,7 +12,7 @@ export function BackLink() {
 
   return (
     <>
-      <span aria-hidden="true" className="hidden sm:inline text-ink-tertiary text-sm">/</span>
+      <span aria-hidden="true" className="hidden sm:inline text-ink-tertiary text-support">/</span>
       <Link
         href={BACK_HREF}
         onClick={(e) => {
@@ -21,7 +21,7 @@ export function BackLink() {
           e.preventDefault();
           exitTo(BACK_HREF);
         }}
-        className="group inline-flex items-center gap-1 rounded-sm text-sm text-ink-subtle hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80"
+        className="group inline-flex items-center gap-1 rounded-sm text-support text-ink-subtle hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80"
       >
         {/* Desktop reads as a breadcrumb ("Lide Li / Projects"), so no arrow there.
             On mobile the name is hidden, so the arrow carries the "back" meaning. */}

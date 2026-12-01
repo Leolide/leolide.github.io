@@ -62,15 +62,15 @@ export function WorkCard({
               className="block w-5 h-0.5 rounded-full shrink-0"
               style={{ backgroundColor: accentCss }}
             />
-            <span className="text-ink-subtle text-xs font-medium">{date}</span>
+            <span className="text-ink-subtle text-caption font-medium">{date}</span>
             {isProtected && (
-              <span className="ml-auto text-[10px] text-ink-tertiary border border-hairline rounded px-1.5 py-0.5">
+              <span className="ml-auto text-caption text-ink-tertiary border border-hairline rounded px-1.5 py-0.5">
                 Protected
               </span>
             )}
           </div>
 
-          <h3 className="text-ink text-sm font-semibold leading-snug tracking-tight mb-2 group-hover:text-white transition-colors">
+          <h3 className="text-ink text-support font-semibold leading-snug tracking-tight mb-2 group-hover:text-white transition-colors">
             {description}{" "}
             <span className="opacity-30 group-hover:opacity-70 transition-opacity">↗</span>
           </h3>
@@ -79,7 +79,7 @@ export function WorkCard({
             {tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 rounded text-[11px] border"
+                className="px-2 py-0.5 rounded text-caption border"
                 style={{ borderColor: `${accentCss}40`, color: accentCss }}
               >
                 {tag}

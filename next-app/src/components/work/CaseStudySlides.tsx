@@ -7,7 +7,7 @@ export function CaseStudySlides({ slug }: { slug: string }) {
   if (!slides?.length) {
     return (
       <div className="rounded-xl border border-hairline bg-surface-1 p-8 text-center">
-        <p className="text-ink-subtle text-sm">Full content coming soon.</p>
+        <p className="text-ink-subtle text-support">Full content coming soon.</p>
       </div>
     );
   }

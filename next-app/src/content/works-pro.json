@@ -77,28 +77,47 @@
   },
   {
     "slug": "autopilot",
-    "title": "A BD workflow taken from internal demo to general availability by repeatedly cutting features, not adding them.",
+    "title": "A control center for understanding, monitoring, and debugging complex automation workflows.",
     "biggerHeading": "AIP Autopilot",
-    "date": "2025 – Present",
+    "date": "May 2025 – Present",
     "year": "2025",
     "description": "Professional 2025",
     "mainImage": "/images/autopilot-cover.webp",
-    "coverImage": "/images/autopilot-cover.webp",
-    "tags": ["Agentic UI", "0 → GA", "Design Engineer"],
+    "coverImage": "/images/autopilot-observability-cutout.png",
+    "tags": ["Enterprise AI", "Workflow Automation", "0 → 1 Design"],
     "accent": "140,140,160",
     "protected": true,
     "meta": [
       { "label": "Company", "value": "Palantir" },
-      { "label": "Role", "value": "Design Engineer · Product Designer · Front-end Developer" },
-      { "label": "Stack", "value": "React, Blueprint, telemetry services" },
-      { "label": "Duration", "value": "Multi-quarter, ongoing" }
+      { "label": "Role", "value": "Design Engineer · Product Designer" },
+      { "label": "Focus", "value": "Workflow UX · Observability" },
+      { "label": "Duration", "value": "May 2025 – Present" }
+    ]
+  },
+  {
+    "slug": "agent-stack",
+    "title": "A shared foundation for building, running, and observing agents across workflows.",
+    "biggerHeading": "Agent Stack",
+    "date": "Case study draft",
+    "year": "2026",
+    "description": "Professional · editorial draft",
+    "mainImage": "https://www.palantir.com/docs/resources/foundry/aip/stack-agent-manager-homepage.png",
+    "coverImage": "https://www.palantir.com/docs/resources/foundry/aip/stack-agent-manager-homepage.png",
+    "tags": ["Enterprise AI", "Agent Workflows", "Observability"],
+    "accent": "140,140,160",
+    "protected": true,
+    "meta": [
+      { "label": "Company", "value": "Palantir" },
+      { "label": "Case study", "value": "Editorial draft" },
+      { "label": "Scope", "value": "Agent Stack" },
+      { "label": "Contribution", "value": "Awaiting details" }
     ]
   },
   {
     "slug": "osdk-component-library",
-    "title": "A feasibility investigation into driving Palantir's react-components library declaratively, without a rewrite.",
+    "title": "Ontology-aware React components for building data-rich Foundry applications.",
     "biggerHeading": "OSDK Component Library",
-    "date": "2025 Nov – Present",
+    "date": "Nov 2025 – Present",
     "year": "2025",
     "description": "Professional 2025",
     "mainImage": "/images/osdk-cover.webp",
@@ -118,7 +137,7 @@
     "meta": [
       { "label": "Company", "value": "Palantir" },
       { "label": "Role", "value": "Design Engineer · component design and code" },
-      { "label": "Stack", "value": "react-components, json-render, internal OSDK" },
+      { "label": "Focus", "value": "Components · React · OSDK" },
       { "label": "Duration", "value": "Nov 2025 – Present" }
     ]
   }

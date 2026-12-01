@@ -30,7 +30,7 @@ function Media({
             className="w-full h-auto block transition duration-200 ease-out filter brightness-[0.94] contrast-[0.96] saturate-[0.96] group-hover:brightness-[0.55] group-hover:scale-[1.015]"
           />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out">
-            <span className="flex items-center gap-2 rounded-full bg-black/55 backdrop-blur-sm px-4 py-2 text-white text-xs font-medium tracking-eyebrow uppercase">
+            <span className="flex items-center gap-2 rounded-full bg-black/55 backdrop-blur-sm px-4 py-2 text-white text-caption font-medium tracking-eyebrow uppercase">
               <svg
                 width="14"
                 height="14"
@@ -52,7 +52,7 @@ function Media({
           </div>
         </button>
         {media.caption && (
-          <figcaption className="text-ink-tertiary text-xs mt-3 px-1">
+          <figcaption className="text-ink-tertiary text-caption mt-3 px-1">
             {media.caption}
           </figcaption>
         )}
@@ -70,10 +70,10 @@ function Media({
         }}
       >
         <div>
-          <p className="text-ink-tertiary text-[11px] font-medium tracking-eyebrow uppercase mb-2">
+          <p className="text-ink-tertiary text-caption font-medium tracking-eyebrow uppercase mb-2">
             Drop a screenshot in here
           </p>
-          <p className="text-ink-subtle text-xs leading-relaxed max-w-[42ch] mx-auto">
+          <p className="text-ink-subtle text-caption leading-relaxed max-w-[42ch] mx-auto">
             {media.caption}
           </p>
         </div>
@@ -128,10 +128,10 @@ export function CaseStudyNarrative({ slug }: { slug: string }) {
     <div className="mb-12">
       {/* Objective */}
       <div className="mb-12 pb-10 border-b border-hairline">
-        <p className="text-ink-tertiary text-xs font-medium tracking-eyebrow uppercase mb-2">
+        <p className="text-ink-tertiary text-caption font-medium tracking-eyebrow uppercase mb-2">
           Objective
         </p>
-        <p className="text-ink-muted text-base leading-relaxed max-w-[620px]">
+        <p className="text-ink-muted text-body leading-relaxed max-w-[620px]">
           {data.objective}
         </p>
       </div>
@@ -140,15 +140,15 @@ export function CaseStudyNarrative({ slug }: { slug: string }) {
       <div className="space-y-14">
         {data.sections.map((section) => (
           <motion.section key={section.heading} className="max-w-[640px]" {...reveal}>
-            <p className="text-accent text-[11px] font-medium tracking-eyebrow uppercase mb-2">
+            <p className="text-accent text-caption font-medium tracking-eyebrow uppercase mb-2">
               {section.sub}
             </p>
-            <h3 className="text-ink text-base font-semibold mb-3">
+            <h3 className="text-ink text-body font-semibold mb-3">
               {section.heading}
             </h3>
             <div className="space-y-3">
               {section.body.map((para, i) => (
-                <p key={i} className="text-ink-subtle text-sm leading-relaxed">
+                <p key={i} className="text-ink-subtle text-support leading-relaxed">
                   {para}
                 </p>
               ))}
@@ -165,12 +165,12 @@ export function CaseStudyNarrative({ slug }: { slug: string }) {
           style={{ borderColor: "var(--color-accent)" }}
           {...reveal}
         >
-          <h3 className="text-accent text-base font-semibold mb-3">
+          <h3 className="text-accent text-body font-semibold mb-3">
             {data.compromise.heading ?? "Challenges and Compromises"}
           </h3>
           <div className="space-y-3">
             {data.compromise.body.map((para, i) => (
-              <p key={i} className="text-ink-subtle text-sm leading-relaxed">
+              <p key={i} className="text-ink-subtle text-support leading-relaxed">
                 {para}
               </p>
             ))}
@@ -182,13 +182,13 @@ export function CaseStudyNarrative({ slug }: { slug: string }) {
       {/* Outcome */}
       {data.outcome && (
         <div className="mt-14 pt-10 border-t border-hairline-strong">
-          <p className="text-ink-tertiary text-xs font-medium tracking-eyebrow uppercase mb-5">
+          <p className="text-ink-tertiary text-caption font-medium tracking-eyebrow uppercase mb-5">
             Outcome
           </p>
           <StatGrid stats={data.outcome.stats} className="mb-6" />
           <div className="space-y-3 max-w-[640px]">
             {data.outcome.body.map((para, i) => (
-              <p key={i} className="text-ink-subtle text-sm leading-relaxed">
+              <p key={i} className="text-ink-subtle text-support leading-relaxed">
                 {para}
               </p>
             ))}
@@ -246,7 +246,7 @@ export function CaseStudyNarrative({ slug }: { slug: string }) {
               className="max-h-[82vh] max-w-[90vw] w-auto h-auto object-contain rounded-md"
             />
             {lightbox.caption && (
-              <p className="max-w-[60ch] px-2 text-center text-xs text-white/60">
+              <p className="max-w-[60ch] px-2 text-center text-caption text-white/60">
                 {lightbox.caption}
               </p>
             )}

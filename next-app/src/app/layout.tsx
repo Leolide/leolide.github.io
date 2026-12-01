@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { PageTransitionReset } from "@/lib/page-transition";
@@ -14,6 +14,13 @@ export const metadata: Metadata = {
     url: "https://www.lide.studio",
     siteName: "Lide Li",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#010102",
 };
 
 export default function RootLayout({

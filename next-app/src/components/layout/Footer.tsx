@@ -6,15 +6,15 @@ const SOCIAL = [
 
 export function Footer() {
   return (
-    <footer className="shrink-0 bg-canvas pt-16 pb-10 px-6">
+    <footer className="shrink-0 bg-canvas pt-12 pb-8 px-6">
       <div className="max-w-[1280px] mx-auto">
         {/* CTA */}
-        <p className="text-ink-subtle text-sm mb-3">Let&rsquo;s chat:</p>
+        <p className="text-ink-subtle text-support mb-3">Let&rsquo;s chat:</p>
         <a
           href="mailto:lideli.leo@gmail.com"
           className="group inline-flex items-center gap-3 text-ink hover:text-accent transition-colors"
         >
-          <span className="text-2xl font-medium tracking-tight">
+          <span className="text-section font-medium tracking-tight">
             lideli.leo@gmail.com
           </span>
           <span className="opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[opacity,transform] duration-200 ease-out">
@@ -23,8 +23,8 @@ export function Footer() {
         </a>
 
         {/* Bottom row */}
-        <div className="mt-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <p className="text-ink-tertiary text-xs">
+        <div className="mt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <p className="text-ink-tertiary text-caption">
             © {new Date().getFullYear()} Lide Li
           </p>
           <div className="flex gap-5">
@@ -34,7 +34,7 @@ export function Footer() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink-subtle hover:text-ink text-sm transition-colors"
+                className="text-ink-subtle hover:text-ink text-support transition-colors"
               >
                 {label}
               </a>

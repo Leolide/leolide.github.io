@@ -73,7 +73,7 @@ export function Navbar({
     <>
       <header
         className={[
-          "fixed top-0 inset-x-0 z-50 h-14 flex items-center transition-colors duration-300",
+          "site-header fixed top-0 inset-x-0 z-50 flex items-center transition-colors duration-300",
           overlay
             ? "bg-black/40 backdrop-blur-md border-b border-white/10"
             : scrolled
@@ -89,7 +89,7 @@ export function Navbar({
             <Link
               href="/"
               className={[
-                "text-sm font-medium tracking-tight transition-colors rounded-sm",
+                "text-support font-medium tracking-tight transition-colors rounded-sm",
                 back ? "hidden sm:inline" : "",
                 overlay ? "text-white hover:text-white/80" : "text-ink hover:text-ink-muted",
                 focusRing,
@@ -119,7 +119,7 @@ export function Navbar({
                   }}
                   aria-current={active ? "page" : undefined}
                   className={[
-                    "px-3 py-1.5 rounded-md text-sm transition-colors",
+                    "px-3 py-1.5 rounded-md text-support transition-colors",
                     active ? itemActive : itemIdle,
                     focusRing,
                   ].join(" ")}
@@ -136,12 +136,12 @@ export function Navbar({
             <button
               onClick={() => setOmniOpen(true)}
               aria-label="Open search (⌘K)"
-              className={["flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors text-sm", itemIdle, focusRing].join(" ")}
+              className={["flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors text-support", itemIdle, focusRing].join(" ")}
             >
               <Search size={14} />
               <span className="hidden sm:inline">Search</span>
               <kbd className={[
-                "hidden sm:inline ml-1 text-xs font-mono rounded px-1.5 py-0.5 border",
+                "hidden sm:inline ml-1 text-caption font-mono rounded px-1.5 py-0.5 border",
                 overlay ? "text-white/80 bg-white/10 border-white/20" : "text-ink-tertiary bg-surface-2 border-hairline",
               ].join(" ")}>
                 ⌘K
@@ -155,7 +155,7 @@ export function Navbar({
               aria-label="Ask about Lide"
               aria-expanded={askOpen}
               className={[
-                "flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors text-sm",
+                "flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors text-support",
                 askOpen ? itemActive : itemIdle,
                 focusRing,
               ].join(" ")}

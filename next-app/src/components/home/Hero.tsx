@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 const SplineViewer = dynamic(() => import("@/components/home/SplineViewer"), {
   ssr: false,
@@ -10,16 +11,19 @@ const SplineViewer = dynamic(() => import("@/components/home/SplineViewer"), {
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center pt-14 overflow-hidden">
-      {/* Spline background — desktop only, interactive */}
+      {/* Same motion as the remote site: interactive scene on desktop. */}
       <div className="absolute inset-0 hidden md:block">
         <SplineViewer />
       </div>
 
-      {/* Lightweight still inspired by the Spline scene for phones and small tablets */}
+      {/* Phones use the still from the remote site. */}
       <div className="absolute inset-0 md:hidden" aria-hidden="true">
-        <img
+        <Image
           src="/mobile-hero-fallback.webp"
           alt=""
+          fill
+          priority
+          sizes="100vw"
           className="h-full w-full object-cover object-center opacity-50"
         />
         <div
@@ -45,16 +49,16 @@ export function Hero() {
       />
 
       {/* Content — outer wrapper passes through so Spline on the right stays interactive */}
-      <div className="relative z-20 max-w-[1280px] mx-auto px-6 w-full py-24 pointer-events-none">
+      <div className="relative z-20 max-w-[1280px] mx-auto px-6 w-full py-16 pointer-events-none">
         <div className="max-w-[560px] pointer-events-auto">
           {/* Headline — no redundant eyebrow or "Lide is a Product Designer" prefix */}
-          <h1 className="text-[clamp(22px,2.3vw,32px)] font-semibold leading-[1.2] tracking-tight text-ink mb-5">
+          <h1 className="text-page font-semibold leading-[1.25] tracking-tight text-ink mb-4">
             Crafting experiences that blend{" "}
             <span className="text-gradient-brand">Design, Data, and AI</span>
           </h1>
 
           {/* Sub */}
-          <p className="text-ink-muted text-base leading-relaxed mb-8">
+          <p className="text-ink-muted text-support leading-6 mb-7">
             Lide currently works for{" "}
             <a
               href="https://www.palantir.com/uk/"
@@ -70,20 +74,20 @@ export function Hero() {
           <div className="flex flex-wrap gap-3 items-center">
             <a
               href="#selected-works"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-1 hover:bg-surface-2 text-ink text-sm font-medium border border-hairline transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-1 hover:bg-surface-2 text-ink text-support font-medium border border-hairline transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97]"
             >
               View my work
             </a>
             <a
               href="#about"
-              className="inline-flex items-center gap-2 rounded-md border border-hairline bg-surface-1 px-4 py-2 text-sm font-medium text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-surface-2"
+              className="inline-flex items-center gap-2 rounded-md border border-hairline bg-surface-1 px-4 py-2 text-support font-medium text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-surface-2"
             >
               About me
             </a>
           </div>
 
           {/* Social dock */}
-          <div className="flex gap-3 mt-10">
+          <div className="flex gap-3 mt-7">
             <a
               href="https://www.linkedin.com/in/lideli/"
               target="_blank"

@@ -7,7 +7,7 @@
     "description": "A control center for agentic workflows at scale",
     "tags": ["0 → 1", "Agentic UX", "Observability"],
     "accent": "140,140,160",
-    "image": "/images/autopilot-cover.webp",
+    "image": "/images/autopilot-observability-cutout.png",
     "url": "/work/autopilot",
     "protected": true,
     "external": false
@@ -16,7 +16,7 @@
     "slug": "osdk-component-library",
     "title": "OSDK Component Library",
     "company": "Palantir",
-    "date": "2025 Nov – Present",
+    "date": "Nov 2025 – Present",
     "description": "Composable data-rich React components for building on the Ontology SDK",
     "tags": ["Design System", "React", "OSDK"],
     "accent": "140,140,160",

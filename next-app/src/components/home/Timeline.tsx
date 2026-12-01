@@ -10,7 +10,7 @@ type Entry = (typeof timelineData)[number];
 /* ── Timeline row ───────────────────────────────────────── */
 function TimelineItem({ entry }: { entry: Entry }) {
   const inner = (
-    <div className="group flex gap-4 py-4 px-3 -mx-3 rounded-xl hover:bg-surface-1 transition-colors duration-150">
+    <div className="group flex gap-4 py-3 px-3 -mx-3 rounded-xl hover:bg-surface-1 transition-colors duration-150">
       <div className="shrink-0 w-9 h-9 rounded-lg bg-surface-2 border border-hairline flex items-center justify-center overflow-hidden">
         {entry.logo ? (
           <img
@@ -31,18 +31,18 @@ function TimelineItem({ entry }: { entry: Entry }) {
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-ink text-sm font-medium leading-snug">
+            <h3 className="text-ink text-support font-medium leading-snug">
               {entry.org}
               {entry.url && (
-                <span className="ml-1 opacity-0 group-hover:opacity-50 transition-opacity text-xs">↗</span>
+                <span className="ml-1 opacity-0 group-hover:opacity-50 transition-opacity text-caption">↗</span>
               )}
             </h3>
-            <p className="text-ink-subtle text-xs mt-0.5">{entry.role}</p>
+            <p className="text-ink-subtle text-caption mt-0.5">{entry.role}</p>
           </div>
           <div className="text-right shrink-0">
-            <p className="text-ink-subtle text-xs whitespace-nowrap">{entry.period}</p>
+            <p className="text-ink-subtle text-caption whitespace-nowrap">{entry.period}</p>
             {entry.location && (
-              <p className="text-ink-tertiary text-xs mt-0.5">{entry.location}</p>
+              <p className="text-ink-tertiary text-caption mt-0.5">{entry.location}</p>
             )}
           </div>
         </div>
@@ -66,9 +66,9 @@ function TimelineItem({ entry }: { entry: Entry }) {
 /* ── Section ────────────────────────────────────────────── */
 export function Timeline() {
   return (
-    <section id="about" className="py-24 px-6">
+    <section id="about" className="py-16 px-6">
       <div className="max-w-[1280px] mx-auto">
-        <div className="grid md:grid-cols-[340px_1fr] gap-16 items-start">
+        <div className="grid md:grid-cols-[340px_1fr] gap-10 items-start">
 
           {/* Left — sticky profile card */}
           <div className="md:sticky md:top-24">
@@ -96,7 +96,7 @@ export function Timeline() {
                 href="https://www.linkedin.com/in/lideli/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex w-full items-center justify-center rounded-md border border-hairline bg-surface-1 px-4 py-2 text-sm font-medium text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-surface-2"
+                className="mt-4 flex w-full items-center justify-center rounded-md border border-hairline bg-surface-1 px-4 py-2 text-support font-medium text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-surface-2"
               >
                 Connect on LinkedIn
               </a>
@@ -105,37 +105,13 @@ export function Timeline() {
 
           {/* Right — heading + expertises + timeline */}
           <div>
-            <p className="text-ink-subtle text-xs font-medium tracking-eyebrow uppercase mb-5">
+            <p className="text-ink-subtle text-caption font-medium tracking-eyebrow uppercase mb-5">
               About me
             </p>
 
-            <div className="space-y-4 mb-12 max-w-prose">
-              <p className="text-ink-muted text-sm leading-relaxed">
-                Trained as an architect at Cambridge, now shipping product and code every day. Lide brings systems-first thinking to big, messy problems, turning complex workflows into clear 0→1 products.
-              </p>
-              <p className="text-ink-muted text-sm leading-relaxed">
-                He's most excited by human-agent collaboration and spends most of his time designing agentic UX and observability interfaces. He's just as happy opening a PR as he is in Figma, and cares deeply about the full journey from rough idea to shipped product.
-              </p>
-              <p className="text-ink-muted text-sm leading-relaxed">
-                Outside work, he leads{" "}
-                <a
-                  href="https://friends.figma.com/london/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink hover:text-accent underline underline-offset-2 transition-colors"
-                >
-                  Friends of Figma London
-                </a>{" "}
-                and founded{" "}
-                <a
-                  href="https://www.fouxysquad.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink hover:text-accent underline underline-offset-2 transition-colors"
-                >
-                  Fouxy Squad
-                </a>
-                , a design community in London.
+            <div className="mb-7 max-w-prose">
+              <p className="text-ink-muted text-body leading-relaxed">
+                Cambridge-trained architect turned design engineer at Palantir. I design and build tools for complex data and AI workflows.
               </p>
             </div>
 
@@ -147,9 +123,9 @@ export function Timeline() {
                 ["Education", (e: Entry) => e.type === "education"],
                 ["Awards", (e: Entry) => e.type === "award"],
               ] as const).map(([label, match], i, all) => (
-                <div key={label} className={i < all.length - 1 ? "mb-10" : undefined}>
+                <div key={label} className={i < all.length - 1 ? "mb-7" : undefined}>
                   <p
-                    className="text-ink-subtle text-xs font-medium tracking-eyebrow uppercase mb-4"
+                    className="text-ink-subtle text-caption font-medium tracking-eyebrow uppercase mb-4"
                   >
                     {label}
                   </p>

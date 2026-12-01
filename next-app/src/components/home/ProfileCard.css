@@ -34,7 +34,7 @@
   perspective: 500px;
   transform: translate3d(0, 0, 0.1px);
   position: relative;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .pc-behind {
@@ -385,7 +385,7 @@
 .pc-details h3 {
   font-weight: 600;
   margin: 0;
-  font-size: min(5svh, 3em);
+  font-size: 34px;
   background-image: linear-gradient(to bottom, #fff, #6f6fbe);
   background-size: 1em 1.5em;
   -webkit-text-fill-color: transparent;
@@ -439,14 +439,14 @@
     max-height: 450px;
   }
   .pc-details { top: 2em; }
-  .pc-details h3 { font-size: min(4svh, 2.5em); }
+  .pc-details h3 { font-size: 24px; }
   .pc-details p { font-size: 14px; }
   .pc-user-info { --ui-inset: 15px; padding: 10px 12px; }
   .pc-mini-avatar { width: 28px; height: 28px; }
   .pc-user-details { gap: 10px; }
-  .pc-handle { font-size: 13px; }
-  .pc-status { font-size: 10px; }
-  .pc-contact-btn { padding: 6px 12px; font-size: 11px; }
+  .pc-handle { font-size: 14px; }
+  .pc-status { font-size: 12px; }
+  .pc-contact-btn { padding: 6px 12px; font-size: 12px; }
 }
 
 @media (max-width: 480px) {
@@ -455,14 +455,14 @@
     max-height: 380px;
   }
   .pc-details { top: 1.5em; }
-  .pc-details h3 { font-size: min(3.5svh, 2em); }
+  .pc-details h3 { font-size: 24px; }
   .pc-details p { font-size: 12px; top: -8px; }
   .pc-user-info { --ui-inset: 12px; padding: 8px 10px; }
   .pc-mini-avatar { width: 24px; height: 24px; }
   .pc-user-details { gap: 8px; }
   .pc-handle { font-size: 12px; }
-  .pc-status { font-size: 9px; }
-  .pc-contact-btn { padding: 5px 10px; font-size: 10px; border-radius: 50px; }
+  .pc-status { font-size: 12px; }
+  .pc-contact-btn { padding: 5px 10px; font-size: 12px; border-radius: 50px; }
 }
 
 @media (max-width: 320px) {
@@ -470,12 +470,12 @@
     height: 55svh;
     max-height: 320px;
   }
-  .pc-details h3 { font-size: min(3svh, 1.5em); }
-  .pc-details p { font-size: 11px; }
+  .pc-details h3 { font-size: 24px; }
+  .pc-details p { font-size: 12px; }
   .pc-user-info { padding: 6px 8px; }
   .pc-mini-avatar { width: 20px; height: 20px; }
   .pc-user-details { gap: 6px; }
-  .pc-handle { font-size: 11px; }
-  .pc-status { font-size: 8px; }
-  .pc-contact-btn { padding: 4px 8px; font-size: 9px; border-radius: 50px; }
+  .pc-handle { font-size: 12px; }
+  .pc-status { font-size: 12px; }
+  .pc-contact-btn { padding: 4px 8px; font-size: 12px; border-radius: 50px; }
 }
