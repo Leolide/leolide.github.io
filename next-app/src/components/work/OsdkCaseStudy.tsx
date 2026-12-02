@@ -61,19 +61,20 @@ export function OsdkCaseStudy() {
           overview="The library connects Ontology data to ready-to-use tables, filters, and forms through @osdk/react."
           impact="I designed the first components as both interfaces and APIs, so builders could configure them for different applications."
         />
-        <div className="grid gap-3 rounded-xl border border-hairline bg-surface-1 p-5 sm:grid-cols-3 sm:p-7" role="img" aria-label="Conceptual diagram from Ontology data through OSDK React to application components">
+        <ol className="grid gap-5 py-5 sm:grid-cols-3 sm:gap-8" aria-label="From Ontology data through OSDK React to application components">
           {[
             { step: "01", title: "Ontology data", detail: "Objects · object sets · actions" },
             { step: "02", title: "OSDK React", detail: "Typed hooks · loading · caching" },
             { step: "03", title: "Components", detail: "Tables · filters · forms" },
           ].map((item) => (
-            <div key={item.step} className="min-h-32 rounded-lg border border-hairline bg-surface-2 p-5">
+            <li key={item.step} className="relative py-1 sm:pr-5">
               <span className="text-caption text-ink-tertiary">{item.step}</span>
-              <p className="mt-6 text-body font-medium text-ink">{item.title}</p>
+              <p className="mt-3 text-body font-medium text-ink">{item.title}</p>
               <p className="mt-1 text-caption text-ink-subtle">{item.detail}</p>
-            </div>
+              {item.step !== "03" && <span aria-hidden="true" className="absolute right-0 top-1/2 hidden -translate-y-1/2 text-support text-ink-tertiary sm:block">→</span>}
+            </li>
           ))}
-        </div>
+        </ol>
         <p className="mt-3 text-caption text-ink-tertiary">Conceptual model based on the public package architecture. <a href="https://github.com/palantir/osdk-ts/blob/main/packages/react-components/README.md" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">Read the library overview ↗</a></p>
       </section>
 
@@ -124,22 +125,22 @@ export function OsdkCaseStudy() {
           overview="The library separates Ontology data behavior from base UI components and smaller building blocks."
           impact="I built the token-based theming system and checked that defaults, customization, and React APIs worked together."
         />
-        <div className="rounded-xl border border-hairline bg-surface-1 p-6 sm:p-8">
-          <p className="mb-6 text-caption font-medium uppercase tracking-eyebrow text-ink-tertiary">Three levels of control</p>
-          <div className="space-y-3">
+        <div>
+          <p className="mb-4 text-caption font-medium uppercase tracking-eyebrow text-ink-tertiary">Three levels of control</p>
+          <div className="border-y border-hairline">
             {[
               { level: "01", name: "Drop-in component", description: "Ontology-aware data and UI together." },
               { level: "02", name: "Base component", description: "Bring your own data or visual treatment." },
               { level: "03", name: "Building blocks", description: "Compose a custom layout from smaller parts." },
             ].map((item) => (
-              <div key={item.level} className="grid gap-2 rounded-lg border border-hairline bg-surface-2 p-4 sm:grid-cols-[32px_180px_1fr] sm:items-center sm:gap-4">
+              <div key={item.level} className="grid gap-2 border-t border-hairline py-4 first:border-t-0 sm:grid-cols-[32px_180px_1fr] sm:items-center sm:gap-4">
                 <span className="text-caption text-ink-tertiary">{item.level}</span>
                 <span className="text-support font-medium text-ink">{item.name}</span>
                 <span className="text-caption leading-5 text-ink-subtle">{item.description}</span>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-caption leading-5 text-ink-tertiary">The package also exposes CSS tokens, so applications can theme components without forking their internals.</p>
+          <p className="mt-4 text-caption leading-5 text-ink-tertiary">The package also exposes CSS tokens, so applications can theme components without forking their internals.</p>
         </div>
         <p className="mt-3 text-caption text-ink-tertiary">Architecture and theming described in the <a href="https://github.com/palantir/osdk-ts/blob/main/packages/react-components/README.md" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">public library README ↗</a></p>
       </section>
