@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Command,
@@ -11,6 +11,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import worksFeatured from "@/content/works-featured.json";
 
 interface OmnibarProps {
   open: boolean;
@@ -26,11 +27,12 @@ const PAGES = [
   { label: "Fun", href: "/fun" },
 ];
 
-const PROJECTS = [
-  { label: "Autopilot", company: "Palantir", href: "https://www.palantir.com/docs/foundry/autopilot/overview", external: true },
-  { label: "OSDK Component Library", company: "Palantir", href: "https://youtu.be/O7aeOmnbCuo", external: true },
-  { label: "Clientelling app", company: "Deloitte", href: "/work/a-clientelling-app" },
-];
+const PROJECTS = worksFeatured.map(({ title, company, url, external }) => ({
+  label: title,
+  company,
+  href: url,
+  external,
+}));
 
 const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/lideli/", external: true },
@@ -44,13 +46,15 @@ const KBD =
 export function Omnibar({ open, onOpenChange, onAsk }: OmnibarProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  useEffect(() => {
-    if (!open) setQuery("");
-  }, [open]);
   const q = query.trim();
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) setQuery("");
+    onOpenChange(nextOpen);
+  };
+
   const go = (href: string, external = false) => {
-    onOpenChange(false);
+    handleOpenChange(false);
     if (external) {
       window.open(href, "_blank", "noopener");
     } else {
@@ -63,7 +67,7 @@ export function Omnibar({ open, onOpenChange, onAsk }: OmnibarProps) {
     // bigger than the default shadcn size so it reads as a proper search surface.
     <CommandDialog
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={handleOpenChange}
       className="top-[18%] sm:max-w-xl bg-[rgba(18,18,20,0.55)] backdrop-blur-2xl backdrop-saturate-150 ring-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
     >
       <Command className="bg-transparent p-2 **:data-[slot=input-group]:h-12! **:data-[slot=input-group]:rounded-xl! **:data-[slot=input-group]:bg-white/[0.06]! **:data-[slot=input-group]:border-white/10!">
@@ -104,7 +108,7 @@ export function Omnibar({ open, onOpenChange, onAsk }: OmnibarProps) {
             <>
               <CommandSeparator className="mx-1 my-1 bg-white/10" alwaysRender />
               <CommandGroup forceMount heading="Ask" className="**:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:pt-3 **:[[cmdk-group-heading]]:text-caption **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group-heading]]:tracking-wider **:[[cmdk-group-heading]]:text-white/45">
-                <CommandItem forceMount value="__ask_about_lide__" className="px-3 py-2.5 text-support data-selected:bg-white/10" onSelect={() => onAsk(q)}>
+                <CommandItem forceMount value="__ask_about_lide__" className="px-3 py-2.5 text-support data-selected:bg-white/10" onSelect={() => { setQuery(""); onAsk(q); }}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-accent" aria-hidden="true">
                     <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
                   </svg>
